@@ -1,87 +1,65 @@
 package ua.clinic;
 
-import ua.clinic.model.*;
-import ua.clinic.util.ClinicUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import ua.clinic.exception.InvalidDataException;
+import ua.clinic.io.PatientLoader;
+import ua.clinic.model.Appointment;
+import ua.clinic.model.AppointmentStatus;
+import ua.clinic.model.Doctor;
+import ua.clinic.model.DoctorSpecialization;
+import ua.clinic.model.Patient;
+
+import java.io.IOException;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.List;
 
 public class Main {
+    private static final Logger log = LoggerFactory.getLogger(Main.class);
+
     public static void main(String[] args) {
-        System.out.println("=== 1. Створення record-об'єктів і доступ до компонентів ===");
-        Patient p1 = new Patient(" ID-12345 ", " Ivan Ivanov ", LocalDate.of(1990, 5, 15));
-        Doctor d1 = new Doctor("LIC-987", "Dr. House", DoctorSpecialization.CARDIOLOGY);
-        System.out.println("Пацієнт: " + p1.fullName() + ", ID: '" + p1.nationalId() + "'");
-        System.out.println("Лікар: " + d1.name() + ", спеціальність: " + d1.specialization());
+        System.out.println("=== 1. Читання файлу з коректними та некоректними рядками ===");
+        readPatients(Path.of("data/patients.csv"));
 
-        System.out.println("\n=== 2. Enum: values(), поле константи, valueOf ===");
-        for (DoctorSpecialization s : DoctorSpecialization.values()) {
-            System.out.println(s + " -> коефіцієнт ціни " + s.getPriceFactor());
-        }
-        System.out.println("valueOf(\"NEUROLOGY\") = " + DoctorSpecialization.valueOf("NEUROLOGY"));
+        System.out.println("\n=== 2. Спроба прочитати відсутній файл ===");
+        readPatients(Path.of("data/missing.csv"));
+        System.out.println("Програма продовжує роботу");
+
+        System.out.println("\n=== 3. Власний виняток InvalidDataException ===");
         try {
-            DoctorSpecialization.valueOf("WRONG_SPEC");
-        } catch (IllegalArgumentException e) {
-            System.out.println("Помилка valueOf: " + e.getMessage());
-        }
-        System.out.println("Ціна консультації (база 500): "
-                + ClinicUtils.consultationPrice(d1.specialization(), 500));
-
-        System.out.println("\n=== 3. Обидва switch-вирази в роботі ===");
-        for (AppointmentStatus st : AppointmentStatus.values()) {
-            System.out.println(st + ": " + ClinicUtils.statusDescription(st)
-                    + " | " + ClinicUtils.availableAction(st));
+            PatientLoader.parseLine("ID-1;Ivan", 99);
+        } catch (InvalidDataException e) {
+            System.out.println("Перехоплено: " + e.getMessage());
         }
 
-        System.out.println("\n=== 4. Record з невалідними даними (виняток із компактного конструктора) ===");
-        try {
-            new Patient("", "John Doe", LocalDate.of(1990, 1, 1));
-        } catch (IllegalArgumentException e) {
-            System.out.println("Помилка 1: " + e.getMessage());
-        }
-        try {
-            new Doctor("LIC-111", "Name", null);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Помилка 2: " + e.getMessage());
-        }
-        try {
-            new MedicalRecord("REC-X", null, "Flu", 10);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Помилка 3: " + e.getMessage());
-        }
-
-        System.out.println("\n=== 5. Два однакових record-об'єкти (equals і hashCode) ===");
-        Patient p2 = new Patient("ID-12345", "Ivan Ivanov", LocalDate.of(1990, 5, 15));
-        System.out.println("p1 == p2 : " + (p1 == p2));
-        System.out.println("p1.equals(p2) : " + p1.equals(p2));
-        System.out.println("p1.hashCode() = " + p1.hashCode() + ", p2.hashCode() = " + p2.hashCode());
-        Patient p3 = new Patient("ID-99999", "Petro Petrenko", LocalDate.of(1985, 3, 20));
-        System.out.println("p1.equals(p3) : " + p1.equals(p3));
-        System.out.println("p1.hashCode() = " + p1.hashCode() + ", p3.hashCode() = " + p3.hashCode());
-
-        System.out.println("\n=== 6. Appointment (клас) та сетер зі статусом ===");
-        Appointment app1 = new Appointment(p1, d1, LocalDate.now(),
+        System.out.println("\n=== 4. Некоректне значення в сеттері ===");
+        Patient patient = new Patient("ID-12345", "Ivan Ivanov", LocalDate.of(1990, 5, 15));
+        Doctor doctor = new Doctor("LIC-987", "Dr. House", DoctorSpecialization.CARDIOLOGY);
+        Appointment appointment = new Appointment(patient, doctor, LocalDate.now(),
                 LocalTime.of(10, 0), LocalTime.of(11, 0), AppointmentStatus.SCHEDULED);
-        System.out.println("Статус до: " + app1.getStatus());
-        app1.setStatus(AppointmentStatus.COMPLETED);
-        System.out.println("Статус після: " + app1.getStatus());
+        System.out.println("Статус до: " + appointment.getStatus());
         try {
-            app1.setStatus(AppointmentStatus.valueOf("FINISHED"));
+            appointment.setStatus(null);
         } catch (IllegalArgumentException e) {
+            log.warn("Rejected invalid status: {}", e.getMessage());
             System.out.println("Помилка: " + e.getMessage());
         }
-        System.out.println("Статус після невдалої спроби: " + app1.getStatus());
-        System.out.println("Тривалість прийому (хв): " + ClinicUtils.durationMinutes(app1));
-        System.out.println("Вік пацієнта (років): " + ClinicUtils.patientAge(p1));
+        System.out.println("Статус після: " + appointment.getStatus());
 
-        System.out.println("\n=== 6b. Форматування ===");
-        MedicalRecord record = new MedicalRecord("REC-001", app1, "healthy", 150.50);
-        System.out.println("Вартість лікування: " + ClinicUtils.formatTreatmentCost(record));
-        System.out.println("Діагноз (capitalize): " + ClinicUtils.capitalizeText(record.diagnosis()));
+        System.out.println("\n=== 5. Логування ===");
+        System.out.println("Рівні INFO, WARN та ERROR дивись у консолі та у файлі logs/clinic.log");
+    }
 
-        System.out.println("\n=== 7. Вивід record через згенерований toString() ===");
-        System.out.println(p1);
-        System.out.println(d1);
-        System.out.println(record);
-        System.out.println(app1);
+    private static void readPatients(Path path) {
+        try {
+            List<Patient> patients = PatientLoader.load(path);
+            System.out.println("Завантажено пацієнтів: " + patients.size());
+            patients.forEach(System.out::println);
+        } catch (IOException e) {
+            log.error("Cannot read file {}: {}", path, e.toString());
+            System.out.println("Не вдалося прочитати файл: " + path);
+        }
     }
 }
