@@ -124,4 +124,12 @@ log.info("Loaded {} rooms", rooms.size());
 | Захист | 2 |
 | **Разом** | **10** |
 
-Робота без частини про AI не приймається.
+Робота без частини про AI не 
+
+Objects: 100000, searches per run: 100, measured runs: 15 (median), time per one search in microseconds
+| Scenario | Map (findByIdentity) | List (linear) | Ratio |
+|---|---|---|---|
+| first | 0.171 | 0.400 | 2.3 |
+| last | 0.057 | 841.092 | 14756.0 |
+| missing | 0.070 | 730.366 | 10433.8 |
+sink = 8000
