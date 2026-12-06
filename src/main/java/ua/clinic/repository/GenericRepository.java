@@ -40,7 +40,7 @@ public class GenericRepository<T> {
         return true;
     }
 
-    public void addAll(Collection<T> newItems) {
+    public void addAll(Collection<? extends T> newItems) {
         Objects.requireNonNull(newItems, "newItems");
         for (T item : newItems) {
             putOrThrow(identityOf(item), item);
