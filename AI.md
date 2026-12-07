@@ -1,7 +1,8 @@
 ## Лабораторна робота 3
-
 Я користувався Claude (Anthropic): надіслав скриншоти умови ЛР3, README та лекції 3 і 4 з промптом "InvalidDataException, клас читання CSV PatientLoader та конфігурація build.gradle". У build.gradle він дав блок dependencies, але забув repositories { mavenCentral() }, через що збірка падала з помилкою no repositories are defined. Після виявлення цієї помилки я самостійно додав блок repositories { mavenCentral() } у файл build.gradle, що дозволило успішно завантажити залежності та зібрати проєкт. Загалом ШІ допоміг із заготовкою власного винятку, читання CSV, логування та тестів, але його відповіді довелося перевіряти й коригувати самостійно. Після цього програма успішно запустилася, а в консолі з'явилися логи рівнів INFO, WARN та ERROR.
+
 ## Лабораторна робота 4
 Я користувався Claude (Anthropic): надіслав скриншот умови ЛР4 з Classroom із промптом «Реалізуй GenericRepository, IdentityExtractor, DuplicateIdentityException та SearchBenchmark». У першій версії коду ШІ допустив низку помилок: визначив identity як Object, не додав Class у конструктор, повертав false замість винятку DuplicateIdentityException, пропустив addAll та порівняння Map і List, а також помилково використав рівень логування ERROR для перехоплених винятків. Після виявлення цих недоліків я  виправив типізацію на String, оновив конструктор, налаштував викидання винятку при дублікатах, дописав відсутні методи й порівняння швидкодії та скоригував логування.
 
-
+## Лабораторна робота 5
+Я користувався Claude (Anthropic): надіслав скриншоти умови ЛР5 з Classroom і README з репозиторію та посилання на лекцію з промптом "Створи PatientRepository і MedicalRecordRepository, які успадковують GenericRepository, Comparable для Patient і MedicalRecord і тести відповідно". У тесті з TreeSet він оголосив змінну як Set<Patient> і викликав first(), якого в інтерфейсу Set немає, тож gradlew clean build падав з помилкою "cannot find symbol" у compileTestJava. Я помітив це у виводі збірки й виправив тип змінної на TreeSet<Patient>, прибравши зайвий імпорт. 

@@ -5,11 +5,13 @@ import org.slf4j.LoggerFactory;
 import ua.clinic.exception.DuplicateIdentityException;
 
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 public class GenericRepository<T> {
     private static final Logger log = LoggerFactory.getLogger(GenericRepository.class);
@@ -63,6 +65,29 @@ public class GenericRepository<T> {
 
     public List<T> findAll() {
         return List.copyOf(items.values());
+    }
+
+    public List<T> findAllSorted(Comparator<? super T> comparator) {
+        Objects.requireNonNull(comparator, "comparator");
+        return items.values().stream().sorted(comparator).toList();
+    }
+
+    public List<T> findAllSortedByIdentity(SortOrder order) {
+        Objects.requireNonNull(order, "order");
+        Comparator<String> byKey = switch (order) {
+            case ASC -> Comparator.naturalOrder();
+            case DESC -> Comparator.reverseOrder();
+        };
+        List<T> result = items.entrySet().stream()
+                .sorted(Map.Entry.comparingByKey(byKey))
+                .map(Map.Entry::getValue)
+                .toList();
+        log.info("Sorted {} by identity {}: {} elements", type.getSimpleName(), order, result.size());
+        return result;
+    }
+
+    public Stream<T> stream() {
+        return items.values().stream();
     }
 
     public int size() {
