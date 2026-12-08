@@ -6,3 +6,6 @@
 
 ## Лабораторна робота 5
 Я користувався Claude (Anthropic): надіслав скриншоти умови ЛР5 з Classroom і README з репозиторію та посилання на лекцію з промптом "Створи PatientRepository і MedicalRecordRepository, які успадковують GenericRepository, Comparable для Patient і MedicalRecord і тести відповідно". У тесті з TreeSet він оголосив змінну як Set<Patient> і викликав first(), якого в інтерфейсу Set немає, тож gradlew clean build падав з помилкою "cannot find symbol" у compileTestJava. Я помітив це у виводі збірки й виправив тип змінної на TreeSet<Patient>, прибравши зайвий імпорт. 
+
+## Лабораторна робота 6
+Я користувався Claude (Anthropic): надіслав скриншоти умови ЛР6 та README з промптом «давай переходити до 6». У build.gradle ШІ написав «додай у наявний блок dependencies», але навів блок як готовий, тому я замінив ним увесь файл, і збірка впала з помилкою «Could not find method implementation()», бо зникли plugins і repositories. Я відновив файл і самостійно дописав лише нові залежності Jackson та Hibernate Validator.  Тест AppConfigTest падав з IllegalStateException: ШІ спершу помилково вказав на зайву копію AppConfig у тестовій папці, але справжньою причиною був порожній app.properties у src/test/resources, який перекривав основний. Я знайшов його командою Get-ChildItem і видалив, після чого збірка пройшла успішно.

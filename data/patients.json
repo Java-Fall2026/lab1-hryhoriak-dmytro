@@ -1,0 +1,19 @@
+[
+  {"nationalId": "ID-2001", "fullName": "Ivan Ivanov", "birthDate": "1990-05-15"},
+  {"nationalId": "ID-2002", "fullName": "Olena Shevchenko", "birthDate": "1985-11-03"},
+  {"nationalId": "ID-2003", "fullName": "Petro Kovalenko", "birthDate": "1978-07-21"},
+  {"nationalId": "ID-2004", "fullName": "Maria Bondar", "birthDate": "1992-03-15"},
+  {"nationalId": "ID-2005", "fullName": "Sofia Moroz", "birthDate": "2001-09-30"},
+  {"nationalId": "ID-2006", "fullName": "Andrii Lysenko", "birthDate": "1983-01-12"},
+  {"nationalId": "ID-2007", "fullName": "Natalia Kravets", "birthDate": "1995-08-24"},
+  {"nationalId": "ID-2008", "fullName": "Taras Melnyk", "birthDate": "1969-12-02"},
+  {"nationalId": "ID-2009", "fullName": "Iryna Boyko", "birthDate": "1988-04-18"},
+  {"nationalId": "ID-2010", "fullName": "Oleh Savchenko", "birthDate": "1999-06-07"},
+  {"nationalId": "ID-2011", "fullName": "Yulia Tkachenko", "birthDate": "2003-02-27"},
+  {"nationalId": "ID-2012", "fullName": "Dmytro Hrechko", "birthDate": "1975-10-09"},
+  {"nationalId": "2013", "fullName": "Bad Identifier", "birthDate": "1991-01-01"},
+  {"nationalId": "ID-2014", "fullName": "Yo", "birthDate": "1992-02-02"},
+  {"nationalId": "ID-2015", "fullName": "Future Person", "birthDate": "2090-01-01"},
+  {"nationalId": "ID-2001", "fullName": "Ivan Duplicate", "birthDate": "1990-05-15"},
+  {"nationalId": "bad id", "fullName": " ", "birthDate": "2090-12-31"}
+]

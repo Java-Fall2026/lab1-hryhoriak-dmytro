@@ -49,12 +49,12 @@ class PatientLoaderTest {
     }
 
     @Test
-    @DisplayName("Blank national id throws InvalidDataException caused by a domain rule")
+    @DisplayName("Blank national id throws InvalidDataException that names the violated field")
     void parseLine_blankNationalId_throws() {
         InvalidDataException e = assertThrows(InvalidDataException.class,
                 () -> PatientLoader.parseLine(",Ivan Ivanov,1990-05-15", 6));
 
-        assertInstanceOf(IllegalArgumentException.class, e.getCause());
+        assertTrue(e.getMessage().contains("nationalId"));
     }
 
     @Test

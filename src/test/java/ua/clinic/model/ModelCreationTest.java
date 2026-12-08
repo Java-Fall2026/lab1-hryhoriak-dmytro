@@ -1,10 +1,13 @@
 package ua.clinic.model;
 
+import jakarta.validation.ConstraintViolation;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import ua.clinic.validation.Validators;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -47,10 +50,14 @@ class ModelCreationTest {
     }
 
     @Test
-    @DisplayName("Patient with a blank id is rejected")
-    void patient_blankId_throwsIllegalArgument() {
-        assertThrows(IllegalArgumentException.class,
-                () -> new Patient(" ", "Ivan Ivanov", LocalDate.of(1990, 5, 15)));
+    @DisplayName("Patient with a blank id is reported by the validator instead of throwing")
+    void patient_blankId_isReportedByValidator() {
+        Patient patient = new Patient(" ", "Ivan Ivanov", LocalDate.of(1990, 5, 15));
+
+        Set<ConstraintViolation<Patient>> violations = Validators.defaultValidator().validate(patient);
+
+        assertTrue(violations.stream()
+                .anyMatch(violation -> violation.getPropertyPath().toString().equals("nationalId")));
     }
 
     private Appointment newAppointment() {

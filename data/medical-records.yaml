@@ -1,0 +1,160 @@
+- recordId: REC-1001
+  diagnosis: Flu
+  treatmentCost: 120.0
+  appointment:
+    patient: {nationalId: ID-2001, fullName: Ivan Ivanov, birthDate: "1990-05-15"}
+    doctor: {licenseNumber: LIC-101, name: Dr. House, specialization: CARDIOLOGY}
+    appointmentDate: "2026-11-02"
+    startTime: "09:00"
+    endTime: "10:00"
+    status: COMPLETED
+- recordId: REC-1002
+  diagnosis: Migraine
+  treatmentCost: 480.0
+  appointment:
+    patient: {nationalId: ID-2002, fullName: Olena Shevchenko, birthDate: "1985-11-03"}
+    doctor: {licenseNumber: LIC-102, name: Dr. Wilson, specialization: NEUROLOGY}
+    appointmentDate: "2026-11-02"
+    startTime: "10:00"
+    endTime: "11:00"
+    status: COMPLETED
+- recordId: REC-1003
+  diagnosis: Caries
+  treatmentCost: 300.0
+  appointment:
+    patient: {nationalId: ID-2003, fullName: Petro Kovalenko, birthDate: "1978-07-21"}
+    doctor: {licenseNumber: LIC-104, name: Dr. Foreman, specialization: DENTISTRY}
+    appointmentDate: "2026-11-03"
+    startTime: "09:30"
+    endTime: "10:30"
+    status: COMPLETED
+- recordId: REC-1004
+  diagnosis: Flu
+  treatmentCost: 135.5
+  appointment:
+    patient: {nationalId: ID-2004, fullName: Maria Bondar, birthDate: "1992-03-15"}
+    doctor: {licenseNumber: LIC-103, name: Dr. Cuddy, specialization: PEDIATRICS}
+    appointmentDate: "2026-11-03"
+    startTime: "11:00"
+    endTime: "11:45"
+    status: COMPLETED
+- recordId: REC-1005
+  diagnosis: Checkup
+  treatmentCost: 90.0
+  appointment:
+    patient: {nationalId: ID-2005, fullName: Sofia Moroz, birthDate: "2001-09-30"}
+    doctor: {licenseNumber: LIC-101, name: Dr. House, specialization: CARDIOLOGY}
+    appointmentDate: "2026-11-04"
+    startTime: "08:00"
+    endTime: "09:00"
+    status: COMPLETED
+- recordId: REC-1006
+  diagnosis: Gastritis
+  treatmentCost: 260.75
+  appointment:
+    patient: {nationalId: ID-2006, fullName: Andrii Lysenko, birthDate: "1983-01-12"}
+    doctor: {licenseNumber: LIC-101, name: Dr. House, specialization: CARDIOLOGY}
+    appointmentDate: "2026-11-04"
+    startTime: "09:00"
+    endTime: "10:00"
+    status: COMPLETED
+- recordId: REC-1007
+  diagnosis: Allergy
+  treatmentCost: 175.0
+  appointment:
+    patient: {nationalId: ID-2007, fullName: Natalia Kravets, birthDate: "1995-08-24"}
+    doctor: {licenseNumber: LIC-103, name: Dr. Cuddy, specialization: PEDIATRICS}
+    appointmentDate: "2026-11-05"
+    startTime: "10:00"
+    endTime: "10:45"
+    status: COMPLETED
+- recordId: REC-1008
+  diagnosis: Migraine
+  treatmentCost: 520.25
+  appointment:
+    patient: {nationalId: ID-2008, fullName: Taras Melnyk, birthDate: "1969-12-02"}
+    doctor: {licenseNumber: LIC-102, name: Dr. Wilson, specialization: NEUROLOGY}
+    appointmentDate: "2026-11-05"
+    startTime: "12:00"
+    endTime: "13:00"
+    status: COMPLETED
+- recordId: REC-1009
+  diagnosis: Gingivitis
+  treatmentCost: 210.0
+  appointment:
+    patient: {nationalId: ID-2009, fullName: Iryna Boyko, birthDate: "1988-04-18"}
+    doctor: {licenseNumber: LIC-104, name: Dr. Foreman, specialization: DENTISTRY}
+    appointmentDate: "2026-11-06"
+    startTime: "14:00"
+    endTime: "15:00"
+    status: COMPLETED
+- recordId: REC-1010
+  diagnosis: Bronchitis
+  treatmentCost: 340.0
+  appointment:
+    patient: {nationalId: ID-2010, fullName: Oleh Savchenko, birthDate: "1999-06-07"}
+    doctor: {licenseNumber: LIC-103, name: Dr. Cuddy, specialization: PEDIATRICS}
+    appointmentDate: "2026-11-06"
+    startTime: "15:00"
+    endTime: "16:00"
+    status: COMPLETED
+- recordId: REC-1011
+  diagnosis: Consultation
+  treatmentCost: 0.0
+  appointment:
+    patient: {nationalId: ID-2011, fullName: Yulia Tkachenko, birthDate: "2003-02-27"}
+    doctor: {licenseNumber: LIC-101, name: Dr. House, specialization: CARDIOLOGY}
+    appointmentDate: "2026-11-09"
+    startTime: "09:00"
+    endTime: "09:30"
+    status: CANCELLED
+- recordId: REC-1012
+  diagnosis: Flu
+  treatmentCost: -50.0
+  appointment:
+    patient: {nationalId: ID-2012, fullName: Dmytro Hrechko, birthDate: "1975-10-09"}
+    doctor: {licenseNumber: LIC-101, name: Dr. House, specialization: CARDIOLOGY}
+    appointmentDate: "2026-11-09"
+    startTime: "10:00"
+    endTime: "11:00"
+    status: COMPLETED
+- recordId: REC-1013
+  diagnosis: A
+  treatmentCost: 80.0
+  appointment:
+    patient: {nationalId: ID-2001, fullName: Ivan Ivanov, birthDate: "1990-05-15"}
+    doctor: {licenseNumber: LIC-102, name: Dr. Wilson, specialization: NEUROLOGY}
+    appointmentDate: "2026-11-10"
+    startTime: "09:00"
+    endTime: "10:00"
+    status: COMPLETED
+- recordId: REC-1014
+  diagnosis: Flu
+  treatmentCost: 250.0
+  appointment:
+    patient: {nationalId: ID-2002, fullName: Olena Shevchenko, birthDate: "1985-11-03"}
+    doctor: {licenseNumber: LIC-101, name: Dr. House, specialization: CARDIOLOGY}
+    appointmentDate: "2026-11-10"
+    startTime: "11:00"
+    endTime: "12:00"
+    status: CANCELLED
+- recordId: REC-1001
+  diagnosis: Duplicate entry
+  treatmentCost: 99.0
+  appointment:
+    patient: {nationalId: ID-2003, fullName: Petro Kovalenko, birthDate: "1978-07-21"}
+    doctor: {licenseNumber: LIC-104, name: Dr. Foreman, specialization: DENTISTRY}
+    appointmentDate: "2026-11-11"
+    startTime: "09:00"
+    endTime: "10:00"
+    status: COMPLETED
+- recordId: bad
+  diagnosis: ""
+  treatmentCost: -5.0
+  appointment:
+    patient: {nationalId: ID-2004, fullName: Maria Bondar, birthDate: "1992-03-15"}
+    doctor: {licenseNumber: LIC-103, name: Dr. Cuddy, specialization: PEDIATRICS}
+    appointmentDate: "2026-11-11"
+    startTime: "10:00"
+    endTime: "11:00"
+    status: COMPLETED

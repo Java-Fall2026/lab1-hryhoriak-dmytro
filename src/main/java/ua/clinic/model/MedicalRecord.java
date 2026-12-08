@@ -1,11 +1,31 @@
 package ua.clinic.model;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.PositiveOrZero;
+import jakarta.validation.constraints.Size;
 import ua.clinic.util.ClinicUtils;
+import ua.clinic.validation.CancelledAppointmentIsFree;
 
 import java.util.Comparator;
 
-public record MedicalRecord(String recordId, Appointment appointment, String diagnosis, double treatmentCost)
-        implements Comparable<MedicalRecord> {
+@CancelledAppointmentIsFree
+public record MedicalRecord(
+        @NotBlank(message = "Номер запису обов'язковий")
+        @Pattern(regexp = "REC-\\d+", message = "Номер запису має вигляд REC-<число>")
+        String recordId,
+
+        @NotNull(message = "Прийом обов'язковий")
+        Appointment appointment,
+
+        @NotBlank(message = "Діагноз обов'язковий")
+        @Size(min = 3, max = 200, message = "Діагноз має містити від 3 до 200 символів")
+        String diagnosis,
+
+        @PositiveOrZero(message = "Вартість лікування не може бути від'ємною")
+        double treatmentCost
+) implements Comparable<MedicalRecord> {
 
     private static final Comparator<Appointment> APPOINTMENT_ORDER = Comparator
             .comparing(Appointment::getAppointmentDate)
@@ -24,7 +44,6 @@ public record MedicalRecord(String recordId, Appointment appointment, String dia
     public MedicalRecord {
         recordId = ClinicUtils.formatString(recordId);
         diagnosis = ClinicUtils.formatString(diagnosis);
-        ClinicUtils.validateMedicalRecord(recordId, appointment, diagnosis, treatmentCost);
     }
 
     @Override
